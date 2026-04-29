@@ -1,0 +1,9 @@
+// admin.js는 20KB 이상의 큰 파일입니다.
+// 관리자 대시보드, Chart.js 차트 20개, AI 분석 UI 등이 포함됩니다.
+
+// 기존 ai_survey_integrated.html 파일에서
+// 관리자 관련 JavaScript 코드를 복사하여
+// admin.js로 저장하면 됩니다.
+
+// 또는 다음 요청을 하세요:
+// "admin.js 파일을 생성해줘. Chart.js 차트와 AI 분석 UI 포함"

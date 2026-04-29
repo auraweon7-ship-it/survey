@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>취준생 AI 역량 개발 실태조사</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 관리자 모드 버튼 -->
+    <button class="admin-mode-btn" onclick="showAdminLogin()">
+        <i class="fas fa-user-shield"></i>
+        <span>관리자 모드</span>
+    </button>
+
+    <!-- 설문조사 화면 -->
+    <div id="surveyScreen">
+        <div class="survey-header">
+            <h1><i class="fas fa-clipboard-list"></i> 취준생 AI 역량 개발 실태조사</h1>
+            <p>귀하의 소중한 의견이 AI 교육 정책 수립에 큰 도움이 됩니다</p>
+            <p class="header-info">
+                <i class="fas fa-clock"></i> 소요시간: 약 7-10분 | 
+                <i class="fas fa-shield-check"></i> 개인정보는 통계 목적으로만 사용됩니다
+            </p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>진행률</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <form id="surveyForm">
+            <div class="survey-container" id="surveyContainer">
+                <!-- JavaScript로 동적 생성 -->
+            </div>
+
+            <div class="submit-section">
+                <h3><i class="fas fa-check-circle"></i> 설문을 완료하셨나요?</h3>
+                <p>응답해주셔서 감사합니다. 제출 버튼을 클릭하시면 응답이 저장됩니다.</p>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> 설문 제출하기
+                </button>
+            </div>
+        </form>
+
+        <div class="completion-screen" id="completionScreen">
+            <div class="completion-card">
+                <div class="completion-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 class="completion-title">설문이 완료되었습니다!</h2>
+                <p class="completion-message">
+                    귀하의 소중한 의견이 성공적으로 제출되었습니다.<br>
+                    AI 교육 정책 수립에 큰 도움이 될 것입니다.
+                </p>
+                <button class="completion-btn" onclick="resetSurvey()">
+                    <i class="fas fa-redo"></i> 새로운 응답 작성
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 관리자 대시보드 -->
+    <div id="adminDashboard" style="display: none;">
+        <div id="adminContent">
+            <!-- admin.js에서 동적 생성 -->
+        </div>
+    </div>
+
+    <!-- 관리자 로그인 모달 -->
+    <div id="adminLoginModal" style="display: none;">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-shield-alt"></i>
+                <h2>관리자 인증</h2>
+                <p>비밀번호를 입력하세요</p>
+            </div>
+            
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i>
+                비밀번호가 올바르지 않습니다.
+            </div>
+            
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                <div class="input-group">
+                    <label for="adminPassword">
+                        <i class="fas fa-lock"></i> 비밀번호
+                    </label>
+                    <input 
+                        type="password" 
+                        id="adminPassword" 
+                        placeholder="비밀번호 입력"
+                        autocomplete="off"
+                    >
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> 로그인
+                </button>
+                <button type="button" class="cancel-btn" onclick="closeAdminLogin()">
+                    취소
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="/js/survey.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
